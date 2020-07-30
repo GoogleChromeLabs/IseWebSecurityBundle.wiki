@@ -5,7 +5,7 @@ This wiki will contain the documentation, tutorials and details on the benifits 
 ## Content
 
 * [Installation](https://github.com/GoogleChromeLabs/IseWebSecurityBundle/wiki/Installation)
-* Configuration (WIP)
+* [Configuration](https://github.com/GoogleChromeLabs/IseWebSecurityBundle/wiki/Configuration)
 * Benifits (WIP)
 * Policies (WIP
 * Customization (WIP)
