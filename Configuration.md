@@ -54,5 +54,6 @@ A number of presets exist that can be applied at any priority in the config. You
 ## Gotcha's and considerations
 
 Due to the priority system and preset system, a few edge cases exist in the config options.
-1. Defaults needs a full config, with some exceptions every **primary** options has to be defined or an exception will be thrown.
-2. Presets can be overwritten at any level, but for example if you were to overwrite `coop`, you need to define the `active` key and `policy` key 
+
+1. `defaults` needs a full config, with some exceptions every **primary** options has to be defined or an exception will be thrown.
+2. Presets can be overwritten at any level, but the overwrite must be complete for any given section. For example if you were to overwrite `coop`, you need to define the `active` key and `policy` key if you want to overwrite coop.
