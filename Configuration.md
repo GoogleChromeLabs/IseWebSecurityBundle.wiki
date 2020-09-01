@@ -18,6 +18,14 @@ In the cases of `coop` and `coep` if the feature is active, then a policy **must
   - `unsafe-none`
 
 A `policy_overwrite` flag will let you define a policy outside of this list, should the spec change. 
+```yaml
+coop:
+    active: true
+    polciy: 'same-origin'
+coep: 
+    active: true
+    policy: 'require-corp'
+```
 
 ### Fetch Metadata
 
@@ -31,7 +39,8 @@ See an example of below
 fetch_metadata:
    active: true
    policy: Ise\WebSecurityBundle\Policies\DefaultFetchMetadataPolicy
-
+   # Allowed endpoints only applies to the default fetch metadata policy provided by the bundle
+   allowed_endpoints: ['/img']
 ```
  
 ## Trusted Types
