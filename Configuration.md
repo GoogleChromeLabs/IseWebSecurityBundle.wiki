@@ -25,8 +25,24 @@ The policies available for Fetch Metadata are more broad. If no policy is specif
 
 If using this policy, defining `allowed_endpoints: [ENDPOINTS]` in the configuration will add to the allowed endpoints list for the default policy. 
 
-Custom policies can be defined, provided they implement the `Ise\WebSecurityBundle\Policies\FetchMetadataPolicyInterface` interface. Defining a custom policy is not recommended but, should unique situations present themselves in your application or if you have a good knowledge of the Fetch Metadata feature, this interface will allow you to create a Policy of your own. In order to apply your Policy to a given path, the format of the configuration option is `policy: SERVICE PATH` for example. `policy: `Ise\WebSecurityBundle\Policies\FetchMetadataPolicy`
+Custom policies can be defined, provided they implement the `Ise\WebSecurityBundle\Policies\FetchMetadataPolicyInterface` interface. Defining a custom policy is not recommended but, should unique situations present themselves in your application or if you have a good knowledge of the Fetch Metadata feature, this interface will allow you to create a Policy of your own. In order to apply your Policy to a given path, the format of the configuration option is `policy: SERVICE PATH` for example. `policy: `Ise\WebSecurityBundle\Policies\FetchMetadataPolicy`.
+See an example of below
+```yaml
+fetch_metadata:
+   active: true
+   policy: Ise\WebSecurityBundle\Policies\DefaultFetchMetadataPolicy
+
+```
  
+## Trusted Types
+
+Trusted types configuration allows you to specify both trusted types policies and what sinks to apply the policies to. Trusted types itself is an extension of CSP, and as a result these configuration options will be applied to the `Content-Security-Policy` header when active. An example of trusted types configuration is below:
+```yaml
+trusted_types:
+    active: true
+    policies: ['foo', 'bar']
+    require_for: ['script', 'style']
+```
 
 ## Configuration priorities. 
 
